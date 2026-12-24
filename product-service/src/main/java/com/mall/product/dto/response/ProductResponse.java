@@ -9,7 +9,7 @@ public record ProductResponse(
         String name,
         String description,
         BigDecimal price,
-        Integer stoSckQuantity,
+        Integer stockQuantity,
         String category,
         Boolean active,
         LocalDateTime createdAt,

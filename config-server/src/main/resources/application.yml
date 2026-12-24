@@ -1,0 +1,19 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+
+  cloud:
+    config:
+      server:
+        git:
+          uri: file:///C:/My%20code/mall-config-repo
+          default-label: master
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

@@ -1,7 +1,13 @@
 package com.mall.product.service.impl;
 
+import com.mall.product.client.InventoryFeignClient;
+
+
+
 import com.mall.product.dto.request.ProductRequest;
 import com.mall.product.dto.request.ProductUpdateRequest;
+import com.mall.product.dto.response.InventoryResponse;
+import com.mall.product.dto.response.ProductAvailabilityResponse;
 import com.mall.product.dto.response.ProductResponse;
 import com.mall.product.entity.Product;
 import com.mall.product.exception.ProductNotFoundException;
@@ -20,6 +26,7 @@ import java.util.List;
 @Transactional(readOnly = true)
 public class ProductServiceImpl implements ProductService {
 
+    private final InventoryFeignClient inventoryFeignClient;
     private final ProductRepository productRepository;
 
     @Override
@@ -88,4 +95,20 @@ public class ProductServiceImpl implements ProductService {
         return productRepository.findById(id)
                 .orElseThrow(() -> new ProductNotFoundException("Product not found with ID: " + id));
     }
+
+
+
+    @Override
+    public ProductAvailabilityResponse getProductAvailability(Long id) {
+
+        // Get product from Product Database
+        ProductResponse product = getProductById(id);
+
+        // Communicate with Inventory Service
+        InventoryResponse inventory = inventoryFeignClient.getInventory(id);
+
+        // Combine both responses
+        return new ProductAvailabilityResponse(product, inventory);
+    }
+
 }

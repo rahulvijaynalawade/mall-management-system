@@ -2,6 +2,7 @@ package com.mall.product.controller;
 
 import com.mall.product.dto.request.ProductRequest;
 import com.mall.product.dto.request.ProductUpdateRequest;
+import com.mall.product.dto.response.ProductAvailabilityResponse;
 import com.mall.product.dto.response.ProductResponse;
 import com.mall.product.service.ProductService;
 
@@ -61,5 +62,10 @@ public class ProductController {
     @GetMapping("/category/{category}")
     public ResponseEntity<List<ProductResponse>> getByCategory(@PathVariable @NotBlank String category) {
         return ResponseEntity.ok(productService.getProductsByCategory(category));
+    }
+
+    @GetMapping("/ProductAvailabilityResponse/{id}")
+   public ResponseEntity<ProductAvailabilityResponse> getProductAvailability(@PathVariable @NotBlank Long id){
+       return ResponseEntity.ok(productService.getProductAvailability(id));
     }
 }
