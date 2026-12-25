@@ -1,3 +1,4 @@
+
 server:
   port: 8888
 
@@ -9,8 +10,11 @@ spring:
     config:
       server:
         git:
-          uri: file:///C:/My%20code/mall-config-repo
-          default-label: master
+          uri: https://github.com/rahulvijaynalawade/mall-management-system
+          default-label: develop
+          search-paths:
+            - config-server/src/main/resources
+          clone-on-start: true
 
 management:
   endpoints:
