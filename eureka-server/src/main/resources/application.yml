@@ -11,4 +11,3 @@ eureka:
     fetch-registry: false
 
 
-Spring:
