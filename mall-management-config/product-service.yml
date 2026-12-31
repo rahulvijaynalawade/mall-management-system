@@ -22,3 +22,17 @@ eureka:
 
   instance:
     prefer-ip-address: true
+
+    spring:
+      cloud:
+        openfeign:
+          circuitbreaker:
+            enabled: true
+
+  cloud:
+    openfeign:
+      client:
+        config:
+          inventory-service:
+            connectTimeout: 2000
+            readTimeout: 3000
