@@ -12,8 +12,7 @@ public class OpenApiConfig {
     @Bean
     public OpenAPI productServiceAPI() {
 
-        return new OpenAPI()
-                .info(new Info()
+        return new OpenAPI().info(new Info()
                         .title("Mall Product Service API")
                         .description("REST APIs for managing mall products")
                         .version("v1.0"));
